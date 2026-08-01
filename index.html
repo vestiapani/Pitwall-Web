@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PITWALL — Modern F1 Telemetry</title>
+<meta name="description" content="Ubah HP kamu jadi pitwall telemetry dashboard dan button box buat game F1. Gratis & open source." />
+<!-- Pakai font Inter biar kerasa kayak web SaaS modern -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Floating Glass Navbar -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div id="navBrand"><span style="color: var(--red);">PIT</span>WALL</div>
+    <div id="navLinks" class="navMobileHide">
+      <a href="#features">Fitur</a>
+      <a href="#requirements">Spek</a>
+    </div>
+    <a href="#download" id="navCta">Download</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header id="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="wrap hero-content">
+    <div class="hero-badge">Gratis & Open Source</div>
+    <h1>Pitwall kamu sendiri,<br>di layar & di genggaman.</h1>
+    <p>Telemetri F1 real-time. Leaderboard, track map, dan data mobil di PC — plus jadikan HP kamu MFD dan button box ekstra lewat jaringan lokal.</p>
+    
+    <div class="hero-btns">
+      <a href="#download" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download PITWALL
+      </a>
+      <a href="#features" class="btn btn-secondary">Jelajahi Fitur</a>
+    </div>
+
+    <!-- Sleek Live Dash Mockup -->
+    <div class="mockup" id="heroMock">
+      <div class="mockup-header">
+        <div class="mac-dots"><span></span><span></span><span></span></div>
+        <div class="mockup-title">pitwall-server — Live Session</div>
+      </div>
+      <div id="liveDash">
+        <div class="ld-grid">
+          <div class="ld-box">
+            <span class="ld-label">GEAR</span>
+            <strong class="ld-val red" id="dGear">7</strong>
+          </div>
+          <div class="ld-box">
+            <span class="ld-label">SPEED</span>
+            <strong class="ld-val cyan" id="dSpeed">269<small>km/h</small></strong>
+          </div>
+          <div class="ld-box">
+            <span class="ld-label">RPM</span>
+            <strong class="ld-val" id="dRpm">10828</strong>
+            <div id="shiftbar"></div>
+          </div>
+        </div>
+        <div class="ld-chart">
+          <canvas id="ldChart" width="800" height="80"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= BENTO GRID FEATURES ================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="section-head text-center gsap-fade">
+      <h2>Satu server, semua kendali.</h2>
+      <p>Nggak perlu alt-tab. Semua yang lo butuhin buat atur strategi dan pantau kondisi mobil ada di depan mata.</p>
+    </div>
+
+    <div class="bento-grid">
+      <!-- Bento 1: Overview (Besar) -->
+      <div class="bento-card span-2 gsap-fade">
+        <div class="bento-content">
+          <h3>Overview Dashboard</h3>
+          <p>Leaderboard lengkap dengan gap & interval, live track map, dan kondisi lintasan. Semua tergabung dalam satu layar dengan kolom yang bisa di-resize.</p>
+        </div>
+        <div class="bento-image">
+          <img src="assets/overview.png" alt="Overview" />
+        </div>
+      </div>
+
+      <!-- Bento 2: Mobile MFD (Kecil) -->
+      <div class="bento-card gsap-fade">
+        <div class="bento-content">
+          <h3>Mobile MFD & Makro</h3>
+          <p>Tempel HP di kokpit, jadikan button box kustom untuk ERS, DRS, atau Brake Balance. Konek via WiFi atau USB.</p>
+        </div>
+        <div class="bento-image">
+          <img src="assets/mobile.png" alt="Mobile" />
+        </div>
+      </div>
+
+      <!-- Bento 3: ViGEmBus (Kecil) -->
+      <div class="bento-card gsap-fade">
+        <div class="bento-content">
+          <svg class="bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="16" cy="12" r="2"></circle><circle cx="8" cy="12" r="2"></circle></svg>
+          <h3>Virtual Controller</h3>
+          <p>PC App secara otomatis mengemulasikan controller Xbox (ViGEmBus) agar tombol di HP bisa dibaca langsung oleh game.</p>
+        </div>
+      </div>
+
+      <!-- Bento 4: Telemetry (Besar) -->
+      <div class="bento-card span-2 gsap-fade">
+        <div class="bento-content">
+          <h3>Deep Telemetry Analysis</h3>
+          <p>Empat chart live dan lap compare. Bandingkan jejak gas, rem, dan kecepatan lo antar dua lap secara langsung. Sektor ungu atau hijau langsung kelihatan.</p>
+        </div>
+        <div class="bento-image">
+          <img src="assets/telemetry.png" alt="Telemetry" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REQUIREMENTS & DOWNLOAD ================= -->
+<section class="darker-section">
+  <div class="wrap">
+    <div class="split-grid">
+      
+      <!-- System Requirements -->
+<div id="requirements" class="gsap-fade">
+  <div class="section-head">
+    <h2>System Requirements</h2>
+    <p>Didesain ringan dan nggak makan resource PC waktu balapan.</p>
+  </div>
+  
+  <div class="req-box">
+    <div class="req-header">
+      <h4>PC Server (Minimum)</h4>
+    </div>
+    <ul class="clean-list">
+      <li><span>OS</span> <b>Windows 10 64-bit / 11</b></li>
+      <li><span>Processor</span> <b>Core i3 / Ryzen 3</b></li>
+      <li><span>Memory</span> <b>2 GB RAM</b></li>
+      <li><span>Storage</span> <b>100 MB</b></li>
+      <li><span>Network</span> <b>LAN / Wi-Fi</b></li>
+      <li style="flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 12px;">
+        <span>Catatan</span> 
+        <b style="text-align: left; font-weight: 400; color: var(--text-muted); font-size: 13px;">Game F1 (UDP :20777) & ViGEmBus Driver wajib diinstal untuk fitur virtual controller.</b>
+      </li>
+    </ul>
+  </div>
+  
+  <div class="req-box mt-4">
+    <div class="req-header">
+      <h4>Mobile Companion (Minimum)</h4>
+    </div>
+    <ul class="clean-list">
+      <li><span>OS</span> <b>Android 8.0+</b></li>
+      <li><span>Memory</span> <b>2 GB RAM</b></li>
+      <li><span>Storage</span> <b>70 MB</b></li>
+      <li><span>Network</span> <b>Satu Wi-Fi (PC) / USB Debugging</b></li>
+      <li style="flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 12px;">
+        <span>Catatan</span> 
+        <b style="text-align: left; font-weight: 400; color: var(--text-muted); font-size: 13px;">Harus terhubung ke PC Server PITWALL.</b>
+      </li>
+    </ul>
+  </div>
+</div>
+
+      <!-- Download Cards -->
+      <div id="download"  class="gsap-fade">
+        <div class="section-head">
+          <h2>Mulai Sekarang</h2>
+        </div>
+        
+        <div class="dl-card primary">
+          <div class="dl-top">
+            <h3>PC App</h3>
+            <span id="pcVersion" class="version-tag">Mencari rilis...</span>
+          </div>
+          <p>Aplikasi server utama sekaligus dashboard monitor.</p>
+          <div class="dl-actions">
+            <a href="#" id="pcDownloadBtn" class="btn btn-primary">Download EXE</a>
+            <a href="https://github.com/vestiapani/F1-Pitwall" class="btn btn-secondary" target="_blank">GitHub</a>
+          </div>
+        </div>
+
+        <div class="dl-card mt-4">
+          <div class="dl-top">
+            <h3>Mobile App</h3>
+            <span id="mobileVersion" class="version-tag">Mencari rilis...</span>
+          </div>
+          <p>Aplikasi MFD dan Button Box untuk Android.</p>
+          <div class="dl-actions">
+            <a href="#" id="mobileDownloadBtn" class="btn btn-secondary">Download APK</a>
+            <a href="https://github.com/vestiapani/F1-Steering-Wheel-Mobile" class="btn btn-secondary" target="_blank">GitHub</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 F1 Pitwall by VestiaPani — Open Source</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

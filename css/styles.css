@@ -1,0 +1,197 @@
+:root {
+  --bg: #0a0a0c; 
+  --bg-card: #151516;
+  --bg-card-hover: #1e1e1f;
+  --border: #2a2a2b;
+  --border-hover: #3e3e40;
+  --text-main: #ffffff;
+  --text-muted: #8a8d91;
+  --accent: #ffffff;
+  --cyan: #0090ff;
+  --red: #e10600;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --max-w: 1100px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+html,body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Halus Grid Pattern di Background */
+body::before {
+  content: "";
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none; z-index: -1;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 80%);
+}
+
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+.text-center { text-align: center; }
+.mt-4 { margin-top: 1.5rem; }
+
+/* ---------- TYPOGRAPHY & BUTTONS ---------- */
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--accent); }
+p { color: var(--text-muted); font-size: 15px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: all 0.2s ease; cursor: pointer;
+}
+.btn-primary {
+  background: var(--text-main); color: #000;
+  box-shadow: 0 4px 14px 0 rgba(255,255,255,0.1);
+}
+.btn-primary:hover { background: #fff; transform: translateY(-1px); }
+.btn-secondary {
+  background: transparent; color: var(--text-main);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.05); border-color: var(--border-hover); }
+
+/* ---------- FLOATING NAVBAR ---------- */
+#nav {
+  position: fixed; top: 24px; left: 0; width: 100%; z-index: 100;
+  display: flex; justify-content: center; pointer-events: none;
+}
+.nav-inner {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 32px;
+  background: rgba(18, 18, 20, 0.7); backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 100px;
+  padding: 12px 24px; box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+#navBrand { font-weight: 700; font-size: 14px; letter-spacing: 0.05em; }
+#navLinks { display: flex; gap: 24px; }
+#navLinks a { color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.2s; }
+#navLinks a:hover { color: var(--text-main); }
+#navCta {
+  font-size: 13px; font-weight: 600; color: #000; background: var(--text-main);
+  padding: 6px 14px; border-radius: 100px; text-decoration: none; transition: transform 0.2s;
+}
+#navCta:hover { transform: scale(1.05); }
+@media (max-width: 600px) { .navMobileHide { display: none; } }
+
+/* ---------- HERO SECTION ---------- */
+#hero { position: relative; padding: 180px 0 100px; text-align: center; }
+.hero-bg-glow {
+  position: absolute; top: -10%; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 600px; height: 400px;
+  background: radial-gradient(circle, rgba(225, 6, 0, 0.08) 0%, transparent 60%);
+  z-index: -1; filter: blur(40px);
+}
+.hero-badge {
+  display: inline-block; padding: 6px 12px; border-radius: 100px;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+  font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 24px;
+}
+.hero-content h1 { font-size: clamp(40px, 6vw, 64px); margin-bottom: 24px; }
+.hero-content p { max-width: 580px; margin: 0 auto 40px; font-size: 16px; }
+.hero-btns { display: flex; gap: 16px; justify-content: center; margin-bottom: 80px; flex-wrap: wrap; }
+.dl-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 600px) {
+  /* Bikin grid dashboard jadi numpuk ke bawah di HP */
+  .ld-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Bikin tombol Hero full width di HP */
+  .hero-btns .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- MODERN MOCKUP ---------- */
+.mockup {
+  max-width: 860px; margin: 0 auto; text-align: left;
+  background: #000; border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 24px 64px -16px rgba(0,0,0,0.8); overflow: hidden;
+}
+.mockup-header {
+  display: flex; align-items: center; padding: 12px 16px;
+  background: var(--bg-card); border-bottom: 1px solid var(--border);
+}
+.mac-dots { display: flex; gap: 6px; }
+.mac-dots span { width: 10px; height: 10px; border-radius: 50%; background: #3f3f46; }
+.mockup-title { margin: 0 auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
+
+/* Live Dash Content */
+#liveDash { padding: 24px; }
+.ld-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+.ld-box { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+.ld-label { display: block; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
+.ld-val { font-family: var(--font-mono); font-size: 28px; display: block; }
+.ld-val small { font-size: 12px; color: var(--text-muted); margin-left: 6px; font-family: var(--font-sans); }
+.ld-val.cyan { color: var(--cyan); }
+.ld-val.red { color: var(--red); }
+#shiftbar { display: flex; gap: 4px; margin-top: 12px; height: 6px; }
+#shiftbar i { flex: 1; background: #27272a; border-radius: 2px; }
+.ld-chart { border: 1px solid var(--border); border-radius: 8px; background: rgba(255,255,255,0.01); padding: 12px; }
+.ld-chart canvas { width: 100%; height: 80px; display: block; }
+
+/* ---------- BENTO GRID FEATURES ---------- */
+section { padding: 100px 0; }
+.section-head { max-width: 600px; margin: 0 auto 60px; }
+.section-head h2 { font-size: 32px; margin-bottom: 16px; }
+
+.bento-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  grid-auto-rows: minmax(280px, auto);
+}
+.bento-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color 0.3s, background 0.3s;
+}
+.bento-card:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
+.span-2 { grid-column: span 2; }
+
+.bento-content { padding: 32px; flex: 1; }
+.bento-icon { width: 32px; height: 32px; color: var(--text-main); margin-bottom: 20px; }
+.bento-content h3 { font-size: 20px; margin-bottom: 12px; }
+.bento-image { padding: 0 32px; margin-top: auto; display: flex; align-items: flex-end; justify-content: center; }
+.bento-image img {
+  width: 100%; max-width: 100%; object-fit: cover;
+  border-radius: 8px 8px 0 0; border: 1px solid var(--border); border-bottom: none;
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 900px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .span-2 { grid-column: span 1; }
+}
+
+/* ---------- REQUIREMENTS & DOWNLOAD ---------- */
+.darker-section { background: #050505; border-top: 1px solid var(--border); }
+.split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+
+.req-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+.req-header h4 { font-size: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.clean-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.clean-list li { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); }
+.clean-list li b { color: var(--text-main); font-weight: 500; }
+
+.dl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; }
+.dl-card.primary { border-color: rgba(255,255,255,0.2); background: radial-gradient(circle at top right, rgba(255,255,255,0.05), transparent 60%), var(--bg-card); }
+.dl-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.dl-top h3 { font-size: 20px; margin: 0; }
+.version-tag { font-family: var(--font-mono); font-size: 12px; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 6px; }
+.dl-card p { margin-bottom: 24px; }
+.dl-actions { display: flex; gap: 12px; }
+
+@media (max-width: 768px) { .split-grid { grid-template-columns: 1fr; } }
+
+/* ---------- FOOTER ---------- */
+.footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; color: var(--text-muted); font-size: 13px; }
